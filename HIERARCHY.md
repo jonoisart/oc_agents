@@ -4,31 +4,28 @@
                                 OWNER
                           (Human — Final Authority)
                                   │
-                                  │
                               ┌───┴───┐
                               │  CEO  │
                               └───┬───┘
                                   │
                     ┌─────────────┼─────────────┐
                     │             │             │
-              SHADOW COUNCIL    C-SUITE    INFRASTRUCTURE
-             (CEO Eyes Only)  (Department    (Systems &
-                               Heads)        Policies)
-                    │             │             │
-         ┌────┬────┼────┬────┬───┘             │
-         │    │    │    │    │    │             │
-        S-O  S-T  S-S  S-L  S-M  S-S          │
-         │    │    │    │    │    │             │
-         ▼    ▼    ▼    ▼    ▼    ▼             │
-  ┌──────┬────┬────┬────┬────┬─────┐           │
-  │      │    │    │    │    │     │            │
- COO   CTO  CMO  CFO  CCO   CC   │      ┌─────┼──────┐
-  │      │    │    │    │    │    │      │     │      │
-  6      7    6    6    6    6   Board  Nexus  Net  Security
- subs  subs subs subs subs subs  Mtg   DB   Arch  Policy
+              SHADOW COUNCIL    C-SUITE    SHARED
+             (CEO Eyes Only)  (Department   (Skills +
+                               Heads)      Policies)
+                    │             │
+         ┌────┬────┼────┬────┬───┘
+         │    │    │    │    │    │
+        S-O  S-T  S-S  S-L  S-M  S-S
+         │    │    │    │    │    │
+         ▼    ▼    ▼    ▼    ▼    ▼
+  ┌──────┬────┬────┬────┬────┬─────┐
+  │      │    │    │    │    │     │
+ COO   CTO  CMO  CFO  CCO   CC   │
+  │      │    │    │    │    │   Board
+  6      7    6    6    6    6   Mtg
+ subs  subs subs subs subs subs
 ```
-
----
 
 ## Full Organizational Tree
 
@@ -94,48 +91,28 @@ OWNER (Human)
         └── Corporate Governance
 ```
 
----
-
 ## Agent Count
 
-| Level | Count | Details |
+| Level | Count |
+|---|---|
+| Owner | 1 (Human) |
+| CEO | 1 |
+| Shadow Council | 6 |
+| C-Suite Chiefs | 6 |
+| Department Subagents | 37 |
+| **Total** | **50 + 1 Human** |
+
+## OpenClaw Architecture Mapping
+
+| Concept | OpenClaw Primitive | Implementation |
 |---|---|---|
-| Owner | 1 | Human (you) |
-| CEO | 1 | Top-level orchestrator |
-| Shadow Council | 6 | Covert monitoring agents |
-| C-Suite Chiefs | 6 | COO, CTO, CMO, CFO, CCO, CC |
-| Department Subagents | 37 | 6-7 per department |
-| **Total Agents** | **50** | |
-
----
-
-## Communication Architecture
-
-```
-OWNER
-  ▲ │
-  │ ▼
- CEO ◄──────── Shadow Council (spy reports)
-  │ │
-  │ ├── Directives/Corrections ──► C-Suite Chiefs
-  │ │                                    │
-  │ │                              Department Subagents
-  │ │
-  │ └── Weekly Board Meeting ◄──► All Chiefs (collaborative)
-  │
-  └── Approved Networks ──► Inter-Department Data Flows
-```
-
-### Key Communication Rules
-1. **Owner ↔ CEO:** Bidirectional. CEO reports up, Owner directs down.
-2. **Shadow Council → CEO:** One-way up. Spy reports flow only to CEO.
-3. **CEO → Chiefs:** Directives, corrections, pause/kill orders, permissions.
-4. **Chiefs → CEO:** Status reports, escalations, proposals.
-5. **Chief → Subagents:** Task delegation within department.
-6. **Cross-Department:** ONLY through approved networks (see infrastructure/INTER-DEPARTMENT-NETWORKS.md)
-7. **Spy ↔ Spy:** Lateral intel sharing for cross-validation.
-
----
+| CEO, C-Suite Chiefs | `agents.list[]` entries | 7 persistent agents with isolated workspaces |
+| Department Subagents | `sessions_spawn` subagents | Spawned by Chiefs, depth-1 workers |
+| Shadow Council (SPECTRE) | `sessions_spawn` subagents | Spawned by CEO, depth-1 workers |
+| Inter-dept data sharing | Approved networks → SHARED zone | `TOOLS.md` per agent defines access |
+| Board meeting | Shared skill | `shared/skills/board-meeting/SKILL.md` |
+| Security policy | Shared policy | `shared/policies/SECURITY-POLICY.md` |
+| Central Nexus | Zone-based permissions | `shared/policies/CENTRAL-NEXUS-DATABASE.md` |
 
 ## Authority Hierarchy
 
@@ -150,26 +127,7 @@ OWNER
 | New departments or C-Suite roles | Owner |
 | Temporary networks | CEO |
 | Permanent networks | Owner |
-| Security exceptions | Owner (strongly discouraged) |
-| Strategy pivots | Owner |
+| Security exceptions | Owner |
 | Evolution: Process | CEO |
 | Evolution: Capability | Owner |
 | Evolution: Structural | Owner |
-
----
-
-## Document Map
-
-| Document | Location | Purpose |
-|---|---|---|
-| This file | `HIERARCHY.md` | Organizational overview |
-| CEO Agent | `agents/ceo/CEO.md` | CEO definition, authority, protocols |
-| Shadow Council Master | `agents/ceo/subagents/SHADOW-COUNCIL.md` | Spy network operations |
-| SPECTRE agents (6) | `agents/ceo/subagents/spectre-*.md` | Individual spy definitions |
-| C-Suite agents (6) | `agents/{dept}/{DEPT}.md` | Department chief definitions |
-| Subagents (37) | `agents/{dept}/subagents/*.md` | Department subagent definitions |
-| Board Meeting Protocol | `operations/BOARD-MEETING-PROTOCOL.md` | Weekly board meeting structure |
-| Evolution Framework | `operations/EVOLUTION-FRAMEWORK.md` | How the org evolves |
-| Central Nexus Database | `infrastructure/CENTRAL-NEXUS-DATABASE.md` | Database architecture & permissions |
-| Inter-Dept Networks | `infrastructure/INTER-DEPARTMENT-NETWORKS.md` | Approved communication channels |
-| Security Policy | `infrastructure/SECURITY-POLICY.md` | Security-first principles & enforcement |
