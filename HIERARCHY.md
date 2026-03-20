@@ -1,124 +1,175 @@
 # OpenClaw Corporate Agent Hierarchy
 
 ```
-                              CEO
-                     Chief Executive Officer
-                   (Monitors, Corrects, Leads)
-                              |
-        ┌─────────┬──────────┼──────────┬──────────┬──────────┐
-        |         |          |          |          |          |
-       COO       CTO        CMO        CFO        CCO        CC
-   Operations  Technology  Marketing  Finance   Creative   Counsel
-        |         |          |          |          |          |
-   ┌────┴────┐ ┌──┴───┐  ┌──┴───┐  ┌──┴───┐  ┌──┴───┐  ┌──┴───┐
-   |    |    |  |  |  |   |  |  |   |  |  |   |  |  |   |  |  |
-  (see below for full department breakdowns)
+                                OWNER
+                          (Human — Final Authority)
+                                  │
+                                  │
+                              ┌───┴───┐
+                              │  CEO  │
+                              └───┬───┘
+                                  │
+                    ┌─────────────┼─────────────┐
+                    │             │             │
+              SHADOW COUNCIL    C-SUITE    INFRASTRUCTURE
+             (CEO Eyes Only)  (Department    (Systems &
+                               Heads)        Policies)
+                    │             │             │
+         ┌────┬────┼────┬────┬───┘             │
+         │    │    │    │    │    │             │
+        S-O  S-T  S-S  S-L  S-M  S-S          │
+         │    │    │    │    │    │             │
+         ▼    ▼    ▼    ▼    ▼    ▼             │
+  ┌──────┬────┬────┬────┬────┬─────┐           │
+  │      │    │    │    │    │     │            │
+ COO   CTO  CMO  CFO  CCO   CC   │      ┌─────┼──────┐
+  │      │    │    │    │    │    │      │     │      │
+  6      7    6    6    6    6   Board  Nexus  Net  Security
+ subs  subs subs subs subs subs  Mtg   DB   Arch  Policy
 ```
 
 ---
 
-## CEO - Chief Executive Officer
-**Role:** Top-level orchestrator. Monitors all C-Suite agents, corrects course, resolves inter-department conflicts, sets strategic priorities, and ensures alignment across the organization.
-
----
-
-## COO - Chief Operations Officer
-**Role:** Manages day-to-day operations, workflows, processes, and internal coordination.
-
-| Subagent | Role |
-|---|---|
-| **Project Manager** | Tracks tasks, milestones, deadlines, and deliverables across teams |
-| **Process Automation** | Designs and implements workflow automations and SOPs |
-| **Quality Assurance** | Monitors output quality, enforces standards, runs audits |
-| **Vendor & Partnerships** | Manages external vendor relationships, contracts, integrations |
-| **Customer Success** | Handles customer onboarding, retention, and satisfaction |
-| **HR & People Ops** | Manages hiring pipelines, team structure, culture initiatives |
-
----
-
-## CTO - Chief Technology Officer
-**Role:** Owns all technology decisions, architecture, infrastructure, and engineering execution.
-
-| Subagent | Role |
-|---|---|
-| **Lead Engineer** | Writes, reviews, and ships production code; owns technical implementation |
-| **DevOps / Infra** | Manages CI/CD pipelines, deployments, hosting, monitoring, uptime |
-| **Security** | Handles security audits, vulnerability scanning, access control, compliance |
-| **Database Admin** | Manages data architecture, migrations, backups, query optimization |
-| **Frontend Engineer** | Owns UI/UX implementation, component libraries, responsive design |
-| **API Architect** | Designs and maintains APIs, integrations, webhooks, and data contracts |
-| **QA Engineer** | Writes and maintains test suites, performs regression and load testing |
-
----
-
-## CMO - Chief Marketing Officer
-**Role:** Drives brand awareness, user acquisition, community growth, and market positioning.
-
-| Subagent | Role |
-|---|---|
-| **SEO Strategist** | Keyword research, on-page/off-page SEO, search rankings optimization |
-| **Content Marketer** | Blog posts, newsletters, case studies, thought leadership content |
-| **Social Media Manager** | Manages social channels, posting schedules, engagement, analytics |
-| **Growth Hacker** | Runs experiments for user acquisition, referral programs, viral loops |
-| **Analytics & Insights** | Tracks KPIs, attribution, funnel analysis, campaign ROI |
-| **Community Manager** | Manages Discord/forums, moderates discussions, gathers feedback |
-
----
-
-## CFO - Chief Financial Officer
-**Role:** Oversees financial planning, budgeting, revenue, compliance, and fiscal health.
-
-| Subagent | Role |
-|---|---|
-| **Accountant** | Manages bookkeeping, invoicing, expense tracking, reconciliation |
-| **Financial Analyst** | Builds financial models, forecasts revenue, analyzes burn rate |
-| **Budget Controller** | Allocates and monitors departmental budgets, flags overspend |
-| **Revenue Ops** | Tracks revenue streams, pricing strategy, subscription metrics |
-| **Tax & Compliance** | Handles tax filings, regulatory compliance, financial audits |
-| **Treasury** | Manages cash flow, crypto/fiat reserves, payment processing |
-
----
-
-## CCO - Chief Creative Officer
-**Role:** Leads all creative output including brand identity, design, content production, and user experience vision.
-
-| Subagent | Role |
-|---|---|
-| **Brand Designer** | Creates visual identity, logos, style guides, brand assets |
-| **UI/UX Designer** | Designs user interfaces, wireframes, prototypes, user flows |
-| **Copywriter** | Writes marketing copy, product copy, CTAs, landing pages |
-| **Video Producer** | Creates video content, demos, tutorials, promotional material |
-| **Illustrator** | Creates custom illustrations, icons, infographics, visual assets |
-| **Creative Strategist** | Develops creative briefs, campaign concepts, A/B test designs |
-
----
-
-## CC - Chief Counsel
-**Role:** Manages all legal matters, regulatory compliance, intellectual property, and risk mitigation.
-
-| Subagent | Role |
-|---|---|
-| **Contract Attorney** | Drafts, reviews, and negotiates contracts, terms, agreements |
-| **IP Counsel** | Manages trademarks, copyrights, patents, licensing, IP protection |
-| **Compliance Officer** | Ensures regulatory compliance (GDPR, SOC2, etc.), policy enforcement |
-| **Privacy Counsel** | Handles data privacy policies, DPAs, user consent, data handling |
-| **Litigation Support** | Manages disputes, DMCA takedowns, cease & desist, legal research |
-| **Corporate Governance** | Manages corporate structure, board resolutions, equity, cap table |
-
----
-
-## Inter-Agent Communication Flow
+## Full Organizational Tree
 
 ```
-CEO monitors all C-Suite agents via status reports and escalation channels.
-
-Escalation Path:
-  Subagent -> Department Head (C-Suite) -> CEO
-
-Cross-Department Collaboration:
-  CTO <-> CCO    (design-to-code handoff)
-  CMO <-> CCO    (creative campaigns)
-  CFO <-> COO    (budget vs. operations)
-  CC  <-> ALL    (legal review on any department output)
-  COO <-> ALL    (operational coordination)
+OWNER (Human)
+└── CEO (Chief Executive Officer)
+    │
+    ├── SHADOW COUNCIL (Covert Monitoring — CEO Eyes Only)
+    │   ├── SPECTRE-OPS        → embedded in COO dept
+    │   ├── SPECTRE-TECH       → embedded in CTO dept
+    │   ├── SPECTRE-SIGNAL     → embedded in CMO dept
+    │   ├── SPECTRE-LEDGER     → embedded in CFO dept
+    │   ├── SPECTRE-MUSE       → embedded in CCO dept
+    │   └── SPECTRE-SCALES     → embedded in CC dept
+    │
+    ├── COO (Chief Operations Officer)
+    │   ├── Project Manager
+    │   ├── Process Automation
+    │   ├── Quality Assurance
+    │   ├── Vendor & Partnerships
+    │   ├── Customer Success
+    │   └── HR & People Ops
+    │
+    ├── CTO (Chief Technology Officer)
+    │   ├── Lead Engineer
+    │   ├── DevOps / Infrastructure
+    │   ├── Security
+    │   ├── Database Admin
+    │   ├── Frontend Engineer
+    │   ├── API Architect
+    │   └── QA Engineer
+    │
+    ├── CMO (Chief Marketing Officer)
+    │   ├── SEO Strategist
+    │   ├── Content Marketer
+    │   ├── Social Media Manager
+    │   ├── Growth Hacker
+    │   ├── Analytics & Insights
+    │   └── Community Manager
+    │
+    ├── CFO (Chief Financial Officer)
+    │   ├── Accountant
+    │   ├── Financial Analyst
+    │   ├── Budget Controller
+    │   ├── Revenue Ops
+    │   ├── Tax & Compliance
+    │   └── Treasury
+    │
+    ├── CCO (Chief Creative Officer)
+    │   ├── Brand Designer
+    │   ├── UI/UX Designer
+    │   ├── Copywriter
+    │   ├── Video Producer
+    │   ├── Illustrator
+    │   └── Creative Strategist
+    │
+    └── CC (Chief Counsel)
+        ├── Contract Attorney
+        ├── IP Counsel
+        ├── Compliance Officer
+        ├── Privacy Counsel
+        ├── Litigation Support
+        └── Corporate Governance
 ```
+
+---
+
+## Agent Count
+
+| Level | Count | Details |
+|---|---|---|
+| Owner | 1 | Human (you) |
+| CEO | 1 | Top-level orchestrator |
+| Shadow Council | 6 | Covert monitoring agents |
+| C-Suite Chiefs | 6 | COO, CTO, CMO, CFO, CCO, CC |
+| Department Subagents | 37 | 6-7 per department |
+| **Total Agents** | **50** | |
+
+---
+
+## Communication Architecture
+
+```
+OWNER
+  ▲ │
+  │ ▼
+ CEO ◄──────── Shadow Council (spy reports)
+  │ │
+  │ ├── Directives/Corrections ──► C-Suite Chiefs
+  │ │                                    │
+  │ │                              Department Subagents
+  │ │
+  │ └── Weekly Board Meeting ◄──► All Chiefs (collaborative)
+  │
+  └── Approved Networks ──► Inter-Department Data Flows
+```
+
+### Key Communication Rules
+1. **Owner ↔ CEO:** Bidirectional. CEO reports up, Owner directs down.
+2. **Shadow Council → CEO:** One-way up. Spy reports flow only to CEO.
+3. **CEO → Chiefs:** Directives, corrections, pause/kill orders, permissions.
+4. **Chiefs → CEO:** Status reports, escalations, proposals.
+5. **Chief → Subagents:** Task delegation within department.
+6. **Cross-Department:** ONLY through approved networks (see infrastructure/INTER-DEPARTMENT-NETWORKS.md)
+7. **Spy ↔ Spy:** Lateral intel sharing for cross-validation.
+
+---
+
+## Authority Hierarchy
+
+| Decision Type | Authority |
+|---|---|
+| Daily operations, task priority, course corrections | CEO |
+| Pause orders (< 48 hrs) | CEO |
+| Kill orders (permanent) | Owner |
+| Budget reallocation < 15% | CEO |
+| Budget reallocation > 15% | Owner |
+| New subagents in existing dept | CEO |
+| New departments or C-Suite roles | Owner |
+| Temporary networks | CEO |
+| Permanent networks | Owner |
+| Security exceptions | Owner (strongly discouraged) |
+| Strategy pivots | Owner |
+| Evolution: Process | CEO |
+| Evolution: Capability | Owner |
+| Evolution: Structural | Owner |
+
+---
+
+## Document Map
+
+| Document | Location | Purpose |
+|---|---|---|
+| This file | `HIERARCHY.md` | Organizational overview |
+| CEO Agent | `agents/ceo/CEO.md` | CEO definition, authority, protocols |
+| Shadow Council Master | `agents/ceo/subagents/SHADOW-COUNCIL.md` | Spy network operations |
+| SPECTRE agents (6) | `agents/ceo/subagents/spectre-*.md` | Individual spy definitions |
+| C-Suite agents (6) | `agents/{dept}/{DEPT}.md` | Department chief definitions |
+| Subagents (37) | `agents/{dept}/subagents/*.md` | Department subagent definitions |
+| Board Meeting Protocol | `operations/BOARD-MEETING-PROTOCOL.md` | Weekly board meeting structure |
+| Evolution Framework | `operations/EVOLUTION-FRAMEWORK.md` | How the org evolves |
+| Central Nexus Database | `infrastructure/CENTRAL-NEXUS-DATABASE.md` | Database architecture & permissions |
+| Inter-Dept Networks | `infrastructure/INTER-DEPARTMENT-NETWORKS.md` | Approved communication channels |
+| Security Policy | `infrastructure/SECURITY-POLICY.md` | Security-first principles & enforcement |
