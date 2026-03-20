@@ -104,7 +104,7 @@ CENTRAL NEXUS
 
 ### Access Levels
 ```
-NONE:       No access whatsoever
+X:          No access whatsoever
 READ:       Can read/query data
 WRITE:      Can create and modify data
 ADMIN:      Can read, write, and manage schema/structure
@@ -115,25 +115,25 @@ OWNER:      Full unrestricted access (Owner human only)
 
 | Zone / Path | Owner | CEO | Shadow Council | COO | CTO | CMO | CFO | CCO | CC |
 |---|---|---|---|---|---|---|---|---|---|
-| **EXECUTIVE (all)** | OWNER | ADMIN | READ | NONE | NONE | NONE | NONE | NONE | NONE |
-| **OPERATIONS (all)** | OWNER | READ | READ | ADMIN | NONE | NONE | NONE | NONE | NONE |
-| **TECHNOLOGY (all)** | OWNER | READ | READ | NONE | ADMIN | NONE | NONE | NONE | NONE |
-| **TECHNOLOGY/security** | OWNER | READ | READ | NONE | ADMIN | NONE | NONE | NONE | READ |
-| **MARKETING (all)** | OWNER | READ | READ | NONE | NONE | ADMIN | NONE | NONE | NONE |
-| **FINANCE (all)** | OWNER | READ | READ | NONE | NONE | NONE | ADMIN | NONE | NONE |
-| **FINANCE/tax** | OWNER | READ | READ | NONE | NONE | NONE | ADMIN | NONE | READ |
-| **CREATIVE (all)** | OWNER | READ | READ | NONE | NONE | NONE | NONE | ADMIN | NONE |
-| **LEGAL (all)** | OWNER | READ | READ | NONE | NONE | NONE | NONE | NONE | ADMIN |
+| **EXECUTIVE (all)** | OWNER | ADMIN | READ | X | X | X | X | X | X |
+| **OPERATIONS (all)** | OWNER | READ | READ | ADMIN | X | X | X | X | X |
+| **TECHNOLOGY (all)** | OWNER | READ | READ | X | ADMIN | X | X | X | X |
+| **TECHNOLOGY/security** | OWNER | READ | READ | X | ADMIN | X | X | X | READ |
+| **MARKETING (all)** | OWNER | READ | READ | X | X | ADMIN | X | X | X |
+| **FINANCE (all)** | OWNER | READ | READ | X | X | X | ADMIN | X | X |
+| **FINANCE/tax** | OWNER | READ | READ | X | X | X | ADMIN | X | READ |
+| **CREATIVE (all)** | OWNER | READ | READ | X | X | X | X | ADMIN | X |
+| **LEGAL (all)** | OWNER | READ | READ | X | X | X | X | X | ADMIN |
 | **SHARED (all)** | OWNER | READ | READ | READ | READ | READ | READ | READ | READ |
-| **SHARED/brand-assets** | OWNER | READ | READ | READ | READ | READ | NONE | WRITE | READ |
-| **SHARED/api-docs** | OWNER | READ | READ | READ | WRITE | READ | NONE | READ | READ |
-| **SHARED/financial-summary** | OWNER | READ | READ | READ | NONE | NONE | WRITE | NONE | READ |
+| **SHARED/brand-assets** | OWNER | READ | READ | READ | READ | READ | X | WRITE | READ |
+| **SHARED/api-docs** | OWNER | READ | READ | READ | WRITE | READ | X | READ | READ |
+| **SHARED/financial-summary** | OWNER | READ | READ | READ | X | X | WRITE | X | READ |
 | **SHARED/compliance-policies** | OWNER | READ | READ | READ | READ | READ | READ | READ | WRITE |
 | **SHARED/product-roadmap** | OWNER | WRITE | READ | READ | READ | READ | READ | READ | READ |
 | **SHARED/security-guidelines** | OWNER | READ | READ | READ | WRITE | READ | READ | READ | READ |
-| **SHARED/customer-feedback** | OWNER | READ | READ | WRITE | READ | READ | NONE | READ | NONE |
-| **AUDIT (all)** | OWNER | READ | READ | NONE | NONE | NONE | NONE | NONE | NONE |
-| **SYSTEM (all)** | OWNER | ADMIN | READ | NONE | NONE | NONE | NONE | NONE | NONE |
+| **SHARED/customer-feedback** | OWNER | READ | READ | WRITE | READ | READ | X | READ | X |
+| **AUDIT (all)** | OWNER | READ | READ | X | X | X | X | X | X |
+| **SYSTEM (all)** | OWNER | ADMIN | READ | X | X | X | X | X | X |
 
 ### Subagent Permissions
 Subagents inherit their department's zone access, scoped to their specific subdirectory:
