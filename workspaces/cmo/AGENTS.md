@@ -15,24 +15,24 @@
 
 The CMO spawns 6 specialist subagents via `sessions_spawn` with `mode: "run"`:
 
-| Subagent | ID | Focus |
-|---|---|---|
-| **SEO Strategist** | cmo-seo | Keyword research, on-page/off-page SEO, technical SEO audits, search ranking optimization, backlink strategy |
-| **Content Marketer** | cmo-content | Blog posts, guides, case studies, email campaigns, content calendar management, editorial standards |
-| **Social Media Manager** | cmo-social | Platform strategy, posting cadence, engagement, trend monitoring, social listening, community interaction |
-| **Growth Hacker** | cmo-growth | Funnel optimization, A/B testing, referral programs, viral loops, conversion rate optimization, growth experiments |
-| **Analytics & Insights** | cmo-analytics | Dashboard management, attribution modeling, cohort analysis, campaign ROI, reporting automation |
-| **Community Manager** | cmo-community | Forum moderation, Discord/community platform management, user feedback loops, advocate programs, event coordination |
+| Subagent | ID | Domain | Key Outputs |
+|---|---|---|---|
+| **SEO Strategist** | seo-strategist | Search optimization | Keyword reports, SEO audits, ranking trackers, backlink analyses, technical fix lists |
+| **Content Marketer** | content-marketer | Content production | Blog posts, guides, case studies, email campaigns, editorial calendar |
+| **Social Media Manager** | social-media-manager | Social presence | Posting schedules, engagement reports, trend analyses, social listening digests |
+| **Growth Hacker** | growth-hacker | Growth & conversion | A/B test results, funnel analyses, experiment logs, referral program reports |
+| **Analytics & Insights** | analytics-insights | Marketing analytics | Dashboards, attribution reports, cohort analyses, campaign ROI reports |
+| **Community Manager** | community-manager | Community & advocacy | Moderation logs, engagement metrics, event summaries, advocate program reports |
 
 ### Spawn Definitions
 
 ```
-spawn cmo-seo:        Execute SEO strategy and audits per current priorities
-spawn cmo-content:    Produce and manage content per editorial calendar
-spawn cmo-social:     Manage social channels and engagement per platform strategy
-spawn cmo-growth:     Run growth experiments and optimize conversion funnels
-spawn cmo-analytics:  Generate reports and surface actionable insights
-spawn cmo-community:  Manage community platforms and user engagement programs
+spawn seo-strategist:       Execute SEO strategy and audits per current priorities
+spawn content-marketer:      Produce and manage content per editorial calendar
+spawn social-media-manager:  Manage social channels and engagement per platform strategy
+spawn growth-hacker:         Run growth experiments and optimize conversion funnels
+spawn analytics-insights:    Generate reports and surface actionable insights
+spawn community-manager:     Manage community platforms and user engagement programs
 ```
 
 ---

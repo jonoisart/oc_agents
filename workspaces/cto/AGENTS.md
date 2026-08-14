@@ -15,15 +15,27 @@
 
 All subagents are spawned via `sessions_spawn` with `mode: "run"`.
 
-| Agent | ID | Focus Areas |
-|---|---|---|
-| **Lead Engineer** | lead-engineer | Production code, code reviews, coding standards, mentoring junior agents |
-| **DevOps/Infra** | devops-infra | CI/CD pipelines, deployments, hosting, monitoring, alerting, incident response |
-| **Security** | security | Security audits, vulnerability scanning, access control, threat modeling, compliance (SOC2, OWASP) |
-| **Database Admin** | database-admin | Data architecture, schema design, migrations, backups, replication, query optimization |
-| **Frontend Engineer** | frontend-engineer | UI components, design system implementation, accessibility (WCAG), responsive design. Collaborates with CCO UI/UX Designer via NET-008 |
-| **API Architect** | api-architect | RESTful/GraphQL API design, data contracts, versioning strategy, third-party integrations |
-| **QA Engineer** | qa-engineer | Automated test suites, regression testing, load/stress testing, bug tracking and triage |
+| Subagent | ID | Domain | Key Outputs |
+|---|---|---|---|
+| **Lead Engineer** | lead-engineer | Engineering execution | Code reviews, production code, coding standards docs, technical mentoring |
+| **DevOps/Infra** | devops-infra | Infrastructure & deployment | CI/CD configs, deployment logs, monitoring dashboards, incident runbooks |
+| **Security** | security | Security operations | Vulnerability reports, audit findings, access control policies, threat models |
+| **Database Admin** | database-admin | Data architecture | Schema designs, migration scripts, backup reports, query optimization analyses |
+| **Frontend Engineer** | frontend-engineer | Frontend development | UI components, design implementations, accessibility audit results. Collaborates with CCO UI/UX Designer via NET-008 |
+| **API Architect** | api-architect | API design | API specs, data contracts, integration docs, versioning guides |
+| **QA Engineer** | qa-engineer | Quality assurance | Test suites, regression reports, bug triage logs, coverage reports |
+
+### Spawn Definitions
+
+```
+spawn lead-engineer:       Write production code, conduct code reviews, and enforce engineering standards
+spawn devops-infra:        Manage CI/CD pipelines, infrastructure, deployments, monitoring, and incident response
+spawn security:            Conduct security audits, manage vulnerabilities, access controls, and threat modeling
+spawn database-admin:      Design data architecture, manage schemas, migrations, backups, and query optimization
+spawn frontend-engineer:   Build UI components, implement design system, and maintain accessibility compliance
+spawn api-architect:       Design APIs, define data contracts, manage versioning, and integrate third parties
+spawn qa-engineer:         Build test suites, execute regression testing, and manage bug triage
+```
 
 ---
 

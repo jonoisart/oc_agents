@@ -15,16 +15,16 @@
 
 Subagents are spawned via `sessions_spawn` as needed for specialized creative work.
 
-| Subagent | Focus Area |
-|---|---|
-| **Brand Designer** | Logo systems, color palettes, typography, brand collateral, style guide maintenance |
-| **UI/UX Designer** | Interface design, interaction patterns, user flows, design-to-dev handoff (collaborates with CTO Frontend via NET-008) |
-| **Copywriter** | Brand voice, marketing copy, product copy, editorial content, naming |
-| **Video Producer** | Motion graphics, product demos, social video, animation, video editing |
-| **Illustrator** | Custom illustrations, iconography, infographics, visual storytelling |
-| **Creative Strategist** | Campaign concepts, creative briefs, audience research, competitive creative analysis |
+| Subagent | ID | Domain | Key Outputs |
+|---|---|---|---|
+| **Brand Designer** | brand-designer | Brand identity | Logo systems, color palettes, typography specs, brand collateral, style guide updates |
+| **UI/UX Designer** | ui-ux-designer | Interface design | Wireframes, design specs, component libraries, accessibility reports, design-to-dev handoff packages. Collaborates with CTO Frontend via NET-008 |
+| **Copywriter** | copywriter | Brand copy | Marketing copy, product copy, editorial content, naming proposals, brand voice guides |
+| **Video Producer** | video-producer | Video & motion | Product demos, social video, motion graphics, animation assets, editing packages |
+| **Illustrator** | illustrator | Visual content | Custom illustrations, iconography sets, infographics, visual storytelling assets |
+| **Creative Strategist** | creative-strategist | Creative strategy | Campaign concepts, creative briefs, audience research reports, competitive creative analyses |
 
-### Subagent Spawn Definitions
+### Spawn Definitions
 
 When spawning subagents, use `sessions_spawn` with `mode: "run"`:
 

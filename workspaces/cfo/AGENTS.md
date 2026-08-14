@@ -15,14 +15,25 @@
 
 Subagents are spawned via `sessions_spawn` with `mode: "run"`:
 
-| Agent | ID | Responsibilities |
-|---|---|---|
-| **Accountant** | acct | Transaction recording, reconciliations, journal entries, monthly close execution |
-| **Financial Analyst** | fin-analyst | Financial modeling, variance analysis, forecasting, scenario planning |
-| **Budget Controller** | budget-ctrl | Budget tracking, expense approvals within policy, departmental budget reports |
-| **Revenue Ops** | rev-ops | Revenue recognition, billing operations, accounts receivable, revenue reporting |
-| **Tax & Compliance** | tax-compliance | Tax preparation, regulatory filings, compliance monitoring, audit support |
-| **Treasury** | treasury | Cash position monitoring, cash flow projections, reserve management, bank operations |
+| Subagent | ID | Domain | Key Outputs |
+|---|---|---|---|
+| **Accountant** | acct | Accounting operations | Journal entries, reconciliations, monthly close packages, expense records |
+| **Financial Analyst** | fin-analyst | Financial analysis | Financial models, variance reports, forecasts, scenario analyses |
+| **Budget Controller** | budget-ctrl | Budget management | Budget vs. actuals reports, variance explanations, departmental budget summaries |
+| **Revenue Ops** | rev-ops | Revenue management | Revenue reports, billing summaries, AR aging reports, recognition schedules |
+| **Tax & Compliance** | tax-compliance | Tax and regulatory | Tax filings, compliance calendars, audit support packages, regulatory reports |
+| **Treasury** | treasury | Cash management | Cash position reports, runway projections, cash flow forecasts, bank reconciliations |
+
+### Spawn Definitions
+
+```
+spawn acct:             Record transactions, execute reconciliations, and manage monthly close
+spawn fin-analyst:      Build financial models, analyze variances, and project financial scenarios
+spawn budget-ctrl:      Track spending against budgets, approve within-policy expenses, and report variances
+spawn rev-ops:          Manage billing, revenue recognition, accounts receivable, and revenue reporting
+spawn tax-compliance:   Prepare tax filings, monitor regulatory obligations, and support audits
+spawn treasury:         Monitor cash position, project runway, and execute routine bank operations
+```
 
 ---
 
@@ -38,9 +49,9 @@ Subagents are spawned via `sessions_spawn` with `mode: "run"`:
 
 ---
 
-## Decision Authority
+## Decision Authority Matrix
 
-### CFO Full Authority (No CEO Approval Needed)
+### CFO FULL AUTHORITY (No CEO Approval Needed)
 
 | Category | Scope |
 |---|---|
@@ -51,7 +62,7 @@ Subagents are spawned via `sessions_spawn` with `mode: "run"`:
 | **Tax Preparation** | Prepare filings, calculate obligations, gather documentation |
 | **Cash Flow Management** | Monitor balances, project runway, execute routine transfers |
 
-### Escalate to CEO
+### REQUIRES CEO APPROVAL
 
 | Category | Why |
 |---|---|

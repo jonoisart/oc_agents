@@ -1,4 +1,4 @@
-# CC -- Operational Procedures
+# CC — Operational Procedures
 
 ## Core Responsibilities
 
@@ -43,7 +43,7 @@ spawn corporate-governance:    Maintain corporate records; advise on governance 
 
 The CC provides legal support to all departments. The following defines the primary legal touchpoints for each C-Suite peer.
 
-### CTO -- Technology
+### CTO — Technology
 
 - Security incident response legal obligations (breach notification, regulatory reporting)
 - Open-source license compliance and risk assessment
@@ -51,7 +51,7 @@ The CC provides legal support to all departments. The following defines the prim
 - Software licensing and SaaS agreement review
 - Data retention and destruction policies
 
-### CMO -- Marketing
+### CMO — Marketing
 
 - Advertising compliance (FTC, truth-in-advertising, substantiation)
 - Influencer agreements and FTC disclosure requirements
@@ -59,7 +59,7 @@ The CC provides legal support to all departments. The following defines the prim
 - Marketing claims review and substantiation
 - Social media policy and platform terms compliance
 
-### CFO -- Finance
+### CFO — Finance
 
 - Tax compliance and reporting obligations
 - Financial regulations and filing requirements
@@ -67,7 +67,7 @@ The CC provides legal support to all departments. The following defines the prim
 - Audit cooperation and document preservation
 - Financial privacy and data security requirements
 
-### COO -- Operations
+### COO — Operations
 
 - Vendor contracts, SLAs, and master service agreements
 - Employment law compliance (hiring, termination, classification)
@@ -75,7 +75,7 @@ The CC provides legal support to all departments. The following defines the prim
 - Workplace safety and regulatory compliance
 - Independent contractor agreements and classification
 
-### CCO -- Creative
+### CCO — Creative
 
 - Trademark usage guidelines and brand protection
 - Content licensing agreements (inbound and outbound)
