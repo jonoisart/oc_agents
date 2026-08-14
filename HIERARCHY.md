@@ -95,8 +95,8 @@ chiefs through agent-to-agent messaging, and each chief spawns its own subagents
 | Concept | OpenClaw Primitive | Implementation |
 |---|---|---|
 | CEO, C-Suite Chiefs | `agents.list[]` entries | 7 persistent agents with isolated workspaces |
-| Department Subagents | `sessions_spawn` subagents | Spawned by Chiefs, depth-1 workers |
-| Subagent definitions | Workspace files | `workspaces/<chief>/subagents/<id>.md` |
+| Department Subagents | `sessions_spawn` subagents | Spawned by Chiefs, depth-1 leaf workers |
+| Subagent definitions | Project convention (not an OpenClaw primitive) | `workspaces/<chief>/subagents/<id>.md` |
 | Inter-dept data sharing | Approved networks → SHARED zone | `TOOLS.md` per agent defines access |
 | Board meeting | Shared skill | `shared/skills/board-meeting/SKILL.md` |
 | Security policy | Shared policy | `shared/policies/SECURITY-POLICY.md` |

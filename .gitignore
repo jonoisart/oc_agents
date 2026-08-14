@@ -1,0 +1,2 @@
+# OpenClaw runtime state — never commit (contains auth profiles, sessions, credentials)
+.openclaw/

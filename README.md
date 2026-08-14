@@ -76,46 +76,63 @@ oc_agents/
 │       ├── CENTRAL-NEXUS-DATABASE.md      # Database zones & permission matrix
 │       └── INTER-DEPARTMENT-NETWORKS.md   # Approved communication channels
 │
-├── docs/                                  # Human reference (not injected into agents)
-│   ├── BOARD-MEETING-PROTOCOL.md
-│   └── EVOLUTION-FRAMEWORK.md
-│
-└── agents/                                # [LEGACY] Original long-form chief personas
-    ├── ceo/CEO.md
-    └── ...                                # Superseded by workspaces/<chief>/SOUL.md + AGENTS.md
+└── docs/                                  # Human reference (not injected into agents)
+    ├── BOARD-MEETING-PROTOCOL.md
+    └── EVOLUTION-FRAMEWORK.md
 ```
 
-## Subagent Definitions
+## Workspace File Conventions
 
-Each chief's subagents are defined in `workspaces/<chief>/subagents/<id>.md`, where
-`<id>` matches the spawn ID listed in that chief's `AGENTS.md` Spawn Definitions block.
+Of the files in each workspace, these are OpenClaw primitives that the runtime
+loads automatically: `AGENTS.md`, `SOUL.md`, `IDENTITY.md`, `USER.md`, `TOOLS.md`,
+`HEARTBEAT.md`, `MEMORY.md`, and `skills/`.
+
+`subagents/` is **this project's own convention**, not an OpenClaw primitive — the
+runtime does not load it. Each chief's subagents are defined in
+`workspaces/<chief>/subagents/<id>.md`, where `<id>` matches the spawn ID in that
+chief's `AGENTS.md` Spawn Definitions block. Those files are reference material the
+chief reads when composing a `sessions_spawn` prompt.
+
+Because the workspace files are authored here rather than generated, the config sets
+`agents.defaults.skipBootstrap: true` so OpenClaw does not seed its own bootstrap
+files over them.
 
 ## OpenClaw Setup
 
-```bash
-# Register agents
-openclaw agents add ceo
-openclaw agents add coo
-openclaw agents add cto
-openclaw agents add cmo
-openclaw agents add cfo
-openclaw agents add cco
-openclaw agents add cc
+Requires OpenClaw **2026.7.1-2** (latest stable) and Node `>=22.22.3 <23`,
+`>=24.15.0 <25`, or `>=25.9.0`.
 
-# Deploy workspace files to each agent's workspace directory
-# Then configure openclaw.json with the paths above
+```bash
+# Point OpenClaw at this repo's config
+export OPENCLAW_CONFIG_PATH="$PWD/openclaw.json"
+
+# Verify the config against the schema (expect: valid, no warnings)
+openclaw config validate --json
+
+# Confirm all 7 agents and their workspaces resolve
+openclaw agents list
 
 # Start gateway
 openclaw gateway
 ```
 
+Agent state (auth profiles, sessions, credentials) is written to
+`~/.openclaw/agents/<id>/` and is deliberately kept out of this repo — see
+`.gitignore`.
+
 ## Key Design Decisions
 
 | Decision | Rationale |
 |---|---|
-| CEO on Opus, Chiefs on Sonnet | CEO needs highest reasoning for orchestration; Chiefs need fast execution |
-| All agents maxSpawnDepth=1 | Chiefs spawn department subagents as depth-1 leaf workers; no depth-2 spawning needed |
+| CEO on `claude-opus-4-8`, Chiefs on `claude-sonnet-5` | CEO needs highest reasoning for orchestration; Chiefs need fast execution |
+| `maxSpawnDepth: 1` | Chiefs spawn department subagents as depth-1 leaf workers; no depth-2 nesting needed |
+| `maxChildrenPerAgent: 7` | Sized to the largest department (CTO has 7 subagents); default is 5 |
 | Agent-to-agent enabled for 7 agents only | C-Suite chiefs can communicate for board meetings; subagents isolated |
 | SHARED zone for cross-dept data | Controlled data pipes instead of direct department access |
 | Skills for shared workflows | Board meeting, status reports, evolution proposals are consistent across all agents |
 | Subagent defs live in the chief's workspace | Keeps each department self-contained; spawn IDs map 1:1 to filenames |
+| No `agentDir` override | Keeps auth profiles and session state in `~/.openclaw/`, out of version control |
+
+Subagent limits (`maxSpawnDepth`, `maxChildrenPerAgent`, `maxConcurrent`) are only
+settable at `agents.defaults.subagents` — the schema has no per-agent override for
+them, so they apply org-wide.

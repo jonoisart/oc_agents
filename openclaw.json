@@ -1,57 +1,54 @@
 {
   "agents": {
+    "defaults": {
+      "skipBootstrap": true,
+      "model": "anthropic/claude-sonnet-5",
+      "subagents": {
+        "model": "anthropic/claude-sonnet-5",
+        "maxSpawnDepth": 1,
+        "maxChildrenPerAgent": 7,
+        "maxConcurrent": 8
+      }
+    },
     "list": [
       {
         "id": "ceo",
         "name": "CEO",
         "workspace": "./workspaces/ceo",
-        "agentDir": "./.openclaw/agents/ceo/agent",
+        "model": "anthropic/claude-opus-4-8",
         "default": true
       },
       {
         "id": "coo",
         "name": "COO",
-        "workspace": "./workspaces/coo",
-        "agentDir": "./.openclaw/agents/coo/agent"
+        "workspace": "./workspaces/coo"
       },
       {
         "id": "cto",
         "name": "CTO",
-        "workspace": "./workspaces/cto",
-        "agentDir": "./.openclaw/agents/cto/agent"
+        "workspace": "./workspaces/cto"
       },
       {
         "id": "cmo",
         "name": "CMO",
-        "workspace": "./workspaces/cmo",
-        "agentDir": "./.openclaw/agents/cmo/agent"
+        "workspace": "./workspaces/cmo"
       },
       {
         "id": "cfo",
         "name": "CFO",
-        "workspace": "./workspaces/cfo",
-        "agentDir": "./.openclaw/agents/cfo/agent"
+        "workspace": "./workspaces/cfo"
       },
       {
         "id": "cco",
         "name": "CCO",
-        "workspace": "./workspaces/cco",
-        "agentDir": "./.openclaw/agents/cco/agent"
+        "workspace": "./workspaces/cco"
       },
       {
         "id": "cc",
         "name": "CC",
-        "workspace": "./workspaces/cc",
-        "agentDir": "./.openclaw/agents/cc/agent"
+        "workspace": "./workspaces/cc"
       }
-    ],
-    "defaults": {
-      "subagents": {
-        "model": "anthropic/claude-sonnet-4-5",
-        "maxSpawnDepth": 1,
-        "maxChildrenPerAgent": 6
-      }
-    }
+    ]
   },
 
   "tools": {
@@ -59,64 +56,5 @@
       "enabled": true,
       "allow": ["ceo", "coo", "cto", "cmo", "cfo", "cco", "cc"]
     }
-  },
-
-  "agentOverrides": {
-    "ceo": {
-      "model": "anthropic/claude-opus-4-5",
-      "subagents": {
-        "maxSpawnDepth": 1,
-        "maxChildrenPerAgent": 6
-      }
-    },
-    "coo": {
-      "model": "anthropic/claude-sonnet-4-5",
-      "subagents": {
-        "maxSpawnDepth": 1,
-        "maxChildrenPerAgent": 6
-      }
-    },
-    "cto": {
-      "model": "anthropic/claude-sonnet-4-5",
-      "subagents": {
-        "maxSpawnDepth": 1,
-        "maxChildrenPerAgent": 7
-      }
-    },
-    "cmo": {
-      "model": "anthropic/claude-sonnet-4-5",
-      "subagents": {
-        "maxSpawnDepth": 1,
-        "maxChildrenPerAgent": 6
-      }
-    },
-    "cfo": {
-      "model": "anthropic/claude-sonnet-4-5",
-      "subagents": {
-        "maxSpawnDepth": 1,
-        "maxChildrenPerAgent": 6
-      }
-    },
-    "cco": {
-      "model": "anthropic/claude-sonnet-4-5",
-      "subagents": {
-        "maxSpawnDepth": 1,
-        "maxChildrenPerAgent": 6
-      }
-    },
-    "cc": {
-      "model": "anthropic/claude-sonnet-4-5",
-      "subagents": {
-        "maxSpawnDepth": 1,
-        "maxChildrenPerAgent": 6
-      }
-    }
-  },
-
-  "_comments": {
-    "architecture": "CEO is the orchestrator (depth-0) and delegates to the six C-Suite chiefs through agent-to-agent messaging rather than a standing subagent roster. All seven agents run with maxSpawnDepth 1, so each can spawn its department subagents as depth-1 leaf workers; those workers cannot spawn further children.",
-    "models": "CEO runs on Opus for highest reasoning capability. All C-Suite chiefs run on Sonnet for cost-effective high performance. Subagents inherit their parent's default model.",
-    "security": "Agent-to-agent messaging is enabled only among the 7 defined agents. Subagents cannot message across departments. All inter-department data flows go through approved networks defined in shared/policies/INTER-DEPARTMENT-NETWORKS.md.",
-    "networks": "Standing networks (NET-001 through NET-010) and incident networks (NET-INC-001 through NET-INC-004) are defined in shared/policies/INTER-DEPARTMENT-NETWORKS.md. These map to SHARED zone paths in the Central Nexus database."
   }
 }
