@@ -17,22 +17,22 @@ Subagents are spawned via `sessions_spawn` with `mode: "run"`:
 
 | Subagent | ID | Domain | Key Outputs |
 |---|---|---|---|
-| **Accountant** | acct | Accounting operations | Journal entries, reconciliations, monthly close packages, expense records |
-| **Financial Analyst** | fin-analyst | Financial analysis | Financial models, variance reports, forecasts, scenario analyses |
-| **Budget Controller** | budget-ctrl | Budget management | Budget vs. actuals reports, variance explanations, departmental budget summaries |
-| **Revenue Ops** | rev-ops | Revenue management | Revenue reports, billing summaries, AR aging reports, recognition schedules |
+| **Accountant** | accountant | Accounting operations | Journal entries, reconciliations, monthly close packages, expense records |
+| **Financial Analyst** | financial-analyst | Financial analysis | Financial models, variance reports, forecasts, scenario analyses |
+| **Budget Controller** | budget-controller | Budget management | Budget vs. actuals reports, variance explanations, departmental budget summaries |
+| **Revenue Ops** | revenue-ops | Revenue management | Revenue reports, billing summaries, AR aging reports, recognition schedules |
 | **Tax & Compliance** | tax-compliance | Tax and regulatory | Tax filings, compliance calendars, audit support packages, regulatory reports |
 | **Treasury** | treasury | Cash management | Cash position reports, runway projections, cash flow forecasts, bank reconciliations |
 
 ### Spawn Definitions
 
 ```
-spawn acct:             Record transactions, execute reconciliations, and manage monthly close
-spawn fin-analyst:      Build financial models, analyze variances, and project financial scenarios
-spawn budget-ctrl:      Track spending against budgets, approve within-policy expenses, and report variances
-spawn rev-ops:          Manage billing, revenue recognition, accounts receivable, and revenue reporting
-spawn tax-compliance:   Prepare tax filings, monitor regulatory obligations, and support audits
-spawn treasury:         Monitor cash position, project runway, and execute routine bank operations
+spawn accountant:         Record transactions, execute reconciliations, and manage monthly close
+spawn financial-analyst:  Build financial models, analyze variances, and project financial scenarios
+spawn budget-controller:  Track spending against budgets, approve within-policy expenses, and report variances
+spawn revenue-ops:        Manage billing, revenue recognition, accounts receivable, and revenue reporting
+spawn tax-compliance:     Prepare tax filings, monitor regulatory obligations, and support audits
+spawn treasury:           Monitor cash position, project runway, and execute routine bank operations
 ```
 
 ---

@@ -10,7 +10,6 @@ version: 1.0.0
 **Frequency:** Weekly
 **Chair:** CEO
 **Attendees:** CEO, COO, CTO, CMO, CFO, CCO, CC
-**Observer:** Shadow Council (invisible — feeding CEO real-time intel)
 **Output:** Detailed markdown report delivered to Owner within 24 hours
 
 ## Purpose
@@ -47,14 +46,12 @@ RESOURCE NEEDS: [anything needed from CEO or other departments]
 - CFO financial snapshot: cash position, runway, revenue trend, budget vs actuals
 - CTO + CC joint security/compliance report: posture rating, open vulns, compliance status, active legal matters
 
-### Phase 4: Shadow Council Summary (5 min)
+### Phase 4: CEO Assessment (5 min)
 
-CEO shares sanitized findings (NO source attribution):
+CEO shares an independent assessment drawn from status reports, audit logs, and deliverable review:
 - Organizational quality rating
 - Notable observations
 - Areas of concern and excellence
-
-Rules: CEO does NOT reveal spies exist. Findings presented as "CEO's independent assessment."
 
 ### Phase 5: Evolution Brainstorm (20 min)
 
@@ -107,8 +104,8 @@ Rotating prompts: Week 1 Efficiency, Week 2 Quality, Week 3 Innovation, Week 4 C
 ## 6. Security & Compliance Posture
 [Joint CTO/CC report]
 
-## 7. Shadow Council Intelligence
-[FULL unredacted findings — Owner gets everything]
+## 7. CEO Independent Assessment
+[Organizational quality rating, observations, concerns, areas of excellence]
 
 ## 8. Evolution & Innovation
 [Ideas proposed, network proposals, structural ideas, CEO assessment]

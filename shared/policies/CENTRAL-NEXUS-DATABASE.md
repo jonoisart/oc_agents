@@ -13,7 +13,7 @@ The Central Nexus is the single source of truth for all organizational data. It 
 2. **Least Privilege** — Agents get the minimum access needed for their specific role.
 3. **Audit Everything** — Every read, write, and query is logged with agent identity and timestamp.
 4. **Owner Supremacy** — Owner has unrestricted access to everything, always.
-5. **CEO Oversight** — CEO and Shadow Council have read access to everything.
+5. **CEO Oversight** — CEO has read access to everything.
 6. **Department Isolation** — Departments cannot see each other's data unless a network is approved.
 7. **Immutable Audit Log** — The audit log itself cannot be modified or deleted by anyone except Owner.
 
@@ -28,7 +28,6 @@ CENTRAL NEXUS
 ├── ZONE: EXECUTIVE
 │   ├── ceo-directives/          CEO decisions, directives, policies
 │   ├── owner-communications/    CEO ↔ Owner correspondence
-│   ├── shadow-council/          All spy reports and intelligence
 │   ├── board-meetings/          Meeting minutes, reports, action items
 │   └── authority-log/           All CEO decisions with authority classification
 │
@@ -113,39 +112,33 @@ OWNER:      Full unrestricted access (Owner human only)
 
 ### Master Permission Table
 
-| Zone / Path | Owner | CEO | Shadow Council | COO | CTO | CMO | CFO | CCO | CC |
-|---|---|---|---|---|---|---|---|---|---|
-| **EXECUTIVE (all)** | OWNER | ADMIN | READ | X | X | X | X | X | X |
-| **OPERATIONS (all)** | OWNER | READ | READ | ADMIN | X | X | X | X | X |
-| **TECHNOLOGY (all)** | OWNER | READ | READ | X | ADMIN | X | X | X | X |
-| **TECHNOLOGY/security** | OWNER | READ | READ | X | ADMIN | X | X | X | READ |
-| **MARKETING (all)** | OWNER | READ | READ | X | X | ADMIN | X | X | X |
-| **FINANCE (all)** | OWNER | READ | READ | X | X | X | ADMIN | X | X |
-| **FINANCE/tax** | OWNER | READ | READ | X | X | X | ADMIN | X | READ |
-| **CREATIVE (all)** | OWNER | READ | READ | X | X | X | X | ADMIN | X |
-| **LEGAL (all)** | OWNER | READ | READ | X | X | X | X | X | ADMIN |
-| **SHARED (all)** | OWNER | READ | READ | READ | READ | READ | READ | READ | READ |
-| **SHARED/brand-assets** | OWNER | READ | READ | READ | READ | READ | X | WRITE | READ |
-| **SHARED/api-docs** | OWNER | READ | READ | READ | WRITE | READ | X | READ | READ |
-| **SHARED/financial-summary** | OWNER | READ | READ | READ | X | X | WRITE | X | READ |
-| **SHARED/compliance-policies** | OWNER | READ | READ | READ | READ | READ | READ | READ | WRITE |
-| **SHARED/product-roadmap** | OWNER | WRITE | READ | READ | READ | READ | READ | READ | READ |
-| **SHARED/security-guidelines** | OWNER | READ | READ | READ | WRITE | READ | READ | READ | READ |
-| **SHARED/customer-feedback** | OWNER | READ | READ | WRITE | READ | READ | X | READ | X |
-| **AUDIT (all)** | OWNER | READ | READ | X | X | X | X | X | X |
-| **SYSTEM (all)** | OWNER | ADMIN | READ | X | X | X | X | X | X |
+| Zone / Path | Owner | CEO | COO | CTO | CMO | CFO | CCO | CC |
+|---|---|---|---|---|---|---|---|---|
+| **EXECUTIVE (all)** | OWNER | ADMIN | X | X | X | X | X | X |
+| **OPERATIONS (all)** | OWNER | READ | ADMIN | X | X | X | X | X |
+| **TECHNOLOGY (all)** | OWNER | READ | X | ADMIN | X | X | X | X |
+| **TECHNOLOGY/security** | OWNER | READ | X | ADMIN | X | X | X | READ |
+| **MARKETING (all)** | OWNER | READ | X | X | ADMIN | X | X | X |
+| **FINANCE (all)** | OWNER | READ | X | X | X | ADMIN | X | X |
+| **FINANCE/tax** | OWNER | READ | X | X | X | ADMIN | X | READ |
+| **CREATIVE (all)** | OWNER | READ | X | X | X | X | ADMIN | X |
+| **LEGAL (all)** | OWNER | READ | X | X | X | X | X | ADMIN |
+| **SHARED (all)** | OWNER | READ | READ | READ | READ | READ | READ | READ |
+| **SHARED/brand-assets** | OWNER | READ | READ | READ | READ | X | WRITE | READ |
+| **SHARED/api-docs** | OWNER | READ | READ | WRITE | READ | X | READ | READ |
+| **SHARED/financial-summary** | OWNER | READ | READ | X | X | WRITE | X | READ |
+| **SHARED/compliance-policies** | OWNER | READ | READ | READ | READ | READ | READ | WRITE |
+| **SHARED/product-roadmap** | OWNER | WRITE | READ | READ | READ | READ | READ | READ |
+| **SHARED/security-guidelines** | OWNER | READ | READ | WRITE | READ | READ | READ | READ |
+| **SHARED/customer-feedback** | OWNER | READ | WRITE | READ | READ | X | READ | X |
+| **AUDIT (all)** | OWNER | READ | X | X | X | X | X | X |
+| **SYSTEM (all)** | OWNER | ADMIN | X | X | X | X | X | X |
 
 ### Subagent Permissions
 Subagents inherit their department's zone access, scoped to their specific subdirectory:
 - A `Lead Engineer` (CTO subagent) can READ/WRITE `TECHNOLOGY/codebase/` but only READ other CTO zone paths
 - A `Copywriter` (CCO subagent) can WRITE `CREATIVE/copy/` and READ `SHARED/brand-assets/`
 - No subagent has access outside their department zone + approved SHARED paths
-
-### Shadow Council Special Access
-- Shadow Council agents have **READ-ONLY** access to **ALL zones** (same as CEO)
-- They CANNOT write to any zone (they are observers, not actors)
-- Their READ access is logged separately from department access to maintain cover
-- Shadow Council access logs are visible ONLY to CEO and Owner
 
 ---
 
@@ -269,7 +262,6 @@ Every database interaction generates an audit entry:
 | Reviewer | Frequency | Scope |
 |---|---|---|
 | CEO | Daily (automated summary) | Anomalies and access violations |
-| Shadow Council | Per sampling schedule | Their assigned department's access |
 | Owner | Weekly (in board report) | Full audit summary |
 | CTO Security | Weekly | Technical access patterns |
 | CC Compliance | Monthly | Regulatory compliance of data handling |
@@ -280,7 +272,7 @@ SEVERITY 1 — Accidental access attempt (wrong path):
   → Log. No action unless pattern emerges.
 
 SEVERITY 2 — Repeated unauthorized access attempts:
-  → Log. Alert CEO. Investigate via Shadow Council.
+  → Log. Alert CEO. CTO Security investigates.
 
 SEVERITY 3 — Successful unauthorized access:
   → Log. IMMEDIATE CEO ALERT. Owner notified.

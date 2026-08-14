@@ -7,7 +7,7 @@ The Owner is the sole human authority above the CEO. The Owner has final say on 
 - Approves or rejects CEO proposals that exceed CEO authority
 - Reviews weekly board meeting reports
 - Can override any CEO decision at any time
-- Holds LEVEL 5 — OWNER clearance (unrestricted access to everything)
+- Holds LEVEL 4 — OWNER clearance (unrestricted access to everything)
 
 ## Owner Preferences
 - Wants detailed, well-organized markdown reports

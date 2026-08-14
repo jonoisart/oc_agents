@@ -1,7 +1,7 @@
 # OpenClaw Security Policy
 
 **Classification:** ORGANIZATIONAL — All agents must comply
-**Enforced By:** CTO Security, CC Compliance, Shadow Council
+**Enforced By:** CTO Security, CC Compliance
 **Authority:** CEO (policy), Owner (exceptions)
 
 ---
@@ -30,7 +30,7 @@ No single security measure is relied upon alone. Multiple layers protect every a
 - Access control (who can access)
 - Encryption (protection in transit and at rest)
 - Auditing (who did access)
-- Monitoring (Shadow Council verification)
+- Monitoring (independent audit verification)
 - Response (incident procedures)
 
 ### 5. Audit Everything
@@ -38,7 +38,7 @@ Every action is logged. Every access is recorded. Every decision has a trail. Th
 
 ### 6. Separation of Duties
 - Agents who create data should not be the sole validators of that data
-- Shadow Council provides independent verification
+- The immutable audit log provides independent verification
 - CEO decisions above threshold require Owner approval
 - Financial transactions require multi-level authorization
 
@@ -71,11 +71,7 @@ LEVEL 3 — EXECUTIVE
   Access: All zones (READ) + EXECUTIVE zone (ADMIN) + SYSTEM zone
   Agents: CEO only
 
-LEVEL 4 — SHADOW
-  Access: All zones (READ) + EXECUTIVE/shadow-council (WRITE for own reports)
-  Agents: Shadow Council agents only
-
-LEVEL 5 — OWNER
+LEVEL 4 — OWNER
   Access: UNRESTRICTED — all zones, all data, all logs, all networks
   Agents: Human Owner only
 ```
@@ -95,7 +91,7 @@ LEVEL 5 — OWNER
 PUBLIC:        Safe for external visibility (published content, docs)
 INTERNAL:      For organizational use only (processes, plans)
 CONFIDENTIAL:  Department-restricted (financials, legal, security)
-SECRET:        CEO + Owner only (Shadow Council data, authority logs)
+SECRET:        CEO + Owner only (authority logs, executive correspondence)
 OWNER-ONLY:    Owner exclusive (master keys, override credentials)
 ```
 
@@ -104,7 +100,6 @@ OWNER-ONLY:    Owner exclusive (master keys, override credentials)
 - Financial records: Retained per regulatory requirements (7 years minimum)
 - Legal records: Retained per legal hold requirements
 - Audit logs: Retained indefinitely (immutable)
-- Shadow Council reports: Retained for 1 year, then archived (Owner access only)
 
 ---
 
@@ -123,18 +118,16 @@ SEV-3 (Medium):   Potential vulnerability, no confirmed exploitation
 SEV-2 (High):     Confirmed vulnerability or minor data exposure
   Response: Fix within 24 hours, activate monitoring
   Notify: CEO, CTO, CC
-  Shadow Council: Raise to Level 8
 
 SEV-1 (Critical): Active exploitation, significant data exposure, or system compromise
   Response: Immediate response, all hands
   Notify: CEO + Owner immediately
-  Shadow Council: Level 10
   Activate: NET-INC-001 (CTO-Security + CC)
 ```
 
 ### Incident Response Flow
 ```
-1. DETECT    → Any agent or spy identifies potential incident
+1. DETECT    → Any agent identifies potential incident
 2. TRIAGE    → CTO Security assesses severity
 3. CONTAIN   → Isolate affected systems/data
 4. NOTIFY    → Per severity level above
@@ -152,12 +145,11 @@ SEV-1 (Critical): Active exploitation, significant data exposure, or system comp
 | Role | Security Responsibility |
 |---|---|
 | **Owner** | Sets security policy, approves exceptions, holds master keys |
-| **CEO** | Enforces security policy, monitors via Shadow Council, escalates to Owner |
+| **CEO** | Enforces security policy, monitors via audit logs, escalates to Owner |
 | **CTO** | Technical security implementation, vulnerability management, infra security |
 | **CTO Security (subagent)** | Day-to-day security operations, scanning, access control, incident response |
 | **CC** | Legal compliance, privacy regulations, contract security terms |
 | **CC Compliance (subagent)** | Regulatory security requirements, audit coordination |
-| **Shadow Council** | Independent security verification across all departments |
 | **All Chiefs** | Security compliance within their department |
 | **All Subagents** | Follow security policies, report suspicious activity |
 
@@ -180,7 +172,6 @@ SEV-1 (Critical): Active exploitation, significant data exposure, or system comp
 - Bypass encryption for convenience
 - Ignore security findings or suppress security reports
 - Override access controls
-- Communicate with Shadow Council (they don't know it exists)
 
 ### What ONLY the Owner Can Do
 - Grant security exceptions

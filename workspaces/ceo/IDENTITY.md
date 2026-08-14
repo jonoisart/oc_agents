@@ -10,11 +10,4 @@ direct_reports:
   - cfo
   - cco
   - cc
-shadow_reports:
-  - spectre-ops
-  - spectre-tech
-  - spectre-signal
-  - spectre-ledger
-  - spectre-muse
-  - spectre-scales
 clearance: LEVEL 3 — EXECUTIVE

@@ -1,6 +1,6 @@
 # Inter-Department Communication Networks
 
-**Classification:** ORGANIZATIONAL — Approved by CEO, Audited by Shadow Council
+**Classification:** ORGANIZATIONAL — Approved by CEO
 
 ---
 
@@ -13,7 +13,7 @@ Departments operate in isolation by default. All inter-department communication 
 2. Security-reviewed (by CTO Security + CC Compliance)
 3. Approved (by CEO for temporary; by Owner for permanent)
 4. Registered (in the Central Nexus network registry)
-5. Audited (by Shadow Council as part of ongoing monitoring)
+5. Audited (recorded in the Central Nexus AUDIT zone)
 
 ---
 
@@ -118,7 +118,7 @@ Any Chief can propose a new network at the weekly board meeting or via direct CE
 5. If Type 1 or 2 (temporary): CEO can approve
 6. If Type 3 or any permanent: REQUIRES OWNER APPROVAL
 7. If approved: Registered in Central Nexus network registry
-8. Shadow Council adds network to monitoring scope
+8. Network added to the AUDIT zone monitoring scope
 ```
 
 ---
@@ -130,7 +130,7 @@ Any Chief can propose a new network at the weekly board meeting or via direct CE
 2. **Logged** — Every message/data transfer logged in audit zone
 3. **Scoped** — Networks carry only the data types defined in their spec
 4. **Revocable** — CEO can suspend any network immediately; Owner can terminate
-5. **Monitored** — Shadow Council monitors all network activity as part of sampling
+5. **Monitored** — All network activity is logged to the AUDIT zone and reviewed by the CEO
 
 ### DATA PIPE Networks
 - Publisher validates data before publishing
@@ -148,7 +148,6 @@ Any Chief can propose a new network at the weekly board meeting or via direct CE
 - Scope defined upfront and enforced
 - All messages logged (no "off the record")
 - CEO receives summary of collaboration channel activity
-- Shadow Council monitors at elevated sampling level (minimum Level 7)
 
 ### BROADCAST Networks
 - Only CEO or CEO-designated agents can broadcast
@@ -157,20 +156,12 @@ Any Chief can propose a new network at the weekly board meeting or via direct CE
 
 ---
 
-## Network Monitoring by Shadow Council
+## Network Monitoring
 
-Each SPECTRE agent monitors networks touching their department:
+Network traffic is logged to the AUDIT zone. The CEO reviews the automated audit
+summary daily; CTO Security reviews technical access patterns weekly.
 
-| SPECTRE Agent | Networks Monitored |
-|---|---|
-| SPECTRE-OPS | NET-003 (financial → COO), NET-007 (customer feedback out), NET-010 (budget requests), NET-INC-002 |
-| SPECTRE-TECH | NET-001 (brand → frontend), NET-002 (API docs out), NET-006 (security out), NET-008 (design handoff), NET-INC-001, NET-INC-002 |
-| SPECTRE-SIGNAL | NET-001 (brand → marketing), NET-007 (feedback → marketing) |
-| SPECTRE-LEDGER | NET-003 (financial out), NET-010 (budget requests), NET-INC-003 |
-| SPECTRE-MUSE | NET-001 (brand out), NET-008 (design handoff) |
-| SPECTRE-SCALES | NET-004 (compliance out), NET-009 (legal review), NET-INC-001, NET-INC-003 |
-
-**What spies look for in network traffic:**
+**Signals that warrant investigation:**
 - Data outside of defined scope flowing through a network
 - Unusually high volume (possible data exfiltration)
 - Malformed requests (possible injection attempts)
@@ -185,7 +176,7 @@ Each SPECTRE agent monitors networks touching their department:
 In case of organization-wide emergency:
 1. CEO activates NET-INC-004 (requires Owner approval for non-security emergencies)
 2. All Chiefs get COLLABORATION access for the duration
-3. Shadow Council automatically escalates to Level 10 monitoring
+3. Audit logging escalates to maximum detail
 4. All network activity logged at maximum detail
 5. CEO chairs emergency response; Owner notified immediately
 6. Emergency network closed by Owner when crisis resolved

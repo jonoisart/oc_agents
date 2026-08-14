@@ -33,14 +33,16 @@ CEO can communicate directly with all C-Suite agents for:
 - Mediating cross-department conflicts
 - Facilitating board meetings
 
-CEO communicates with Shadow Council agents through a separate encrypted channel.
-
 ## Subagent Spawning
 
-CEO operates as depth-0 orchestrator with `maxSpawnDepth: 2`:
-- Can spawn SPECTRE subagents (depth-1 workers)
-- SPECTRE agents cannot spawn further children (depth-2 denied)
-- Max 6 concurrent children (one per department spy)
+CEO operates as depth-0 orchestrator with `maxSpawnDepth: 1`:
+- Can spawn ad-hoc subagents (depth-1 workers) for research, analysis, or investigation
+- Those subagents cannot spawn further children (depth-2 denied)
+- Max 6 concurrent children
+
+The CEO has no standing subagent roster. Department work is delegated to the
+C-Suite chiefs through agent-to-agent messaging, and each chief spawns its own
+subagents.
 
 ## Tool Restrictions
 

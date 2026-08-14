@@ -1,37 +1,28 @@
 # OpenClaw Agent System
 
-OpenClaw-native corporate agent hierarchy for openclaw.to — 50 AI agents organized as a security-first autonomous organization.
+OpenClaw-native corporate agent hierarchy for openclaw.to — 44 AI agents organized as a security-first autonomous organization.
 
 ## Architecture
 
-Built for the [OpenClaw multi-agent framework](https://docs.openclaw.ai/concepts/multi-agent). Each agent is a workspace directory with standard OpenClaw files (SOUL.md, AGENTS.md, IDENTITY.md, TOOLS.md, HEARTBEAT.md, MEMORY.md). Agents are registered in `openclaw.json` and communicate through approved inter-department networks.
+Built for the [OpenClaw multi-agent framework](https://docs.openclaw.ai/concepts/multi-agent). Each persistent agent is a workspace directory with standard OpenClaw files (SOUL.md, AGENTS.md, IDENTITY.md, TOOLS.md, HEARTBEAT.md, MEMORY.md). Agents are registered in `openclaw.json` and communicate through approved inter-department networks.
 
 ## What Was Built
 
-### 50 Agents Total
-- **1 CEO** — top-level orchestrator with delegation protocol, authority matrix, and Shadow Council management
-- **6 SPECTRE Spies** (CEO subagents) — one embedded invisibly in each department
+### 44 Agents Total
+
+- **1 CEO** — top-level orchestrator with delegation protocol and authority matrix
 - **6 C-Suite Chiefs** — COO, CTO, CMO, CFO, CCO, CC
-- **37 Department Subagents** — 6-7 per department
+- **37 Department Subagents** — 6-7 per department, spawned by their chief
 
-### Shadow Council (The Spies)
-
-| Codename | Department | Special Mandates |
-|---|---|---|
-| **SPECTRE-OPS** | COO | Process compliance, status inflation detection |
-| **SPECTRE-TECH** | CTO | Security gaps auto-escalate to Level 8+ |
-| **SPECTRE-SIGNAL** | CMO | Vanity metrics, engagement fraud detection |
-| **SPECTRE-LEDGER** | CFO | Financial discrepancy >5% auto-escalates to Level 8+ |
-| **SPECTRE-MUSE** | CCO | Brand drift, accessibility compliance |
-| **SPECTRE-SCALES** | CC | Legal exposure auto-escalates to Level 9+; compliance hub for all spies |
-
-**Sampling:** Adaptive scale 0-10 (dormant to continuous). Default Level 5 = 1-in-15 intervals. Auto-adjusts based on activity, concerns, and incidents.
+The CEO holds no standing subagent roster. It delegates to the six chiefs through
+agent-to-agent messaging; each chief spawns its own department subagents via
+`sessions_spawn`.
 
 ### Infrastructure
 
-- **Central Nexus Database** — Zone-based architecture with permission matrix (Owner=unrestricted, CEO/Spies=read-all, Chiefs=admin-own-zone, Subagents=scoped)
+- **Central Nexus Database** — Zone-based architecture with permission matrix (Owner=unrestricted, CEO=read-all, Chiefs=admin-own-zone, Subagents=scoped)
 - **Inter-Department Networks** — 4 types (Data Pipe, Request Channel, Collaboration, Broadcast), 10 standing + 4 incident networks
-- **Security Policy** — 5 clearance levels, data classification, incident response, hard guardrails
+- **Security Policy** — 5 clearance levels (0-4), data classification, incident response, hard guardrails
 
 ### Operations
 
@@ -40,7 +31,7 @@ Built for the [OpenClaw multi-agent framework](https://docs.openclaw.ai/concepts
 
 ### CEO Authority Split
 
-- **CEO decides:** Daily ops, corrections, pauses (<48h), budget realloc <15%, spy tasking, new subagents
+- **CEO decides:** Daily ops, corrections, pauses (<48h), budget realloc <15%, new subagents, investigations
 - **Owner required:** Kill orders, C-Suite changes, budget >15%, new departments, permanent networks, strategy pivots, security exceptions
 
 ---
@@ -56,19 +47,20 @@ oc_agents/
 ├── workspaces/                            # Per-agent OpenClaw workspaces
 │   ├── ceo/
 │   │   ├── SOUL.md                        # CEO identity, philosophy, values
-│   │   ├── AGENTS.md                      # Shadow Council ops, delegation, authority matrix
+│   │   ├── AGENTS.md                      # Delegation protocol, authority matrix
 │   │   ├── IDENTITY.md                    # Agent metadata
 │   │   ├── USER.md                        # Owner context
 │   │   ├── TOOLS.md                       # Central Nexus access, network permissions
-│   │   ├── HEARTBEAT.md                   # Recurring tasks (board meeting, spy reviews)
-│   │   ├── MEMORY.md                      # Long-term memory
-│   │   └── skills/
-│   │       └── shadow-council/
-│   │           └── SKILL.md               # SPECTRE agent definitions & sampling protocol
+│   │   ├── HEARTBEAT.md                   # Recurring tasks (board meeting, reviews)
+│   │   └── MEMORY.md                      # Long-term memory
 │   │
-│   ├── coo/                               # Same 6-file pattern
+│   ├── coo/                               # Same 6-file pattern, plus subagents/
 │   │   ├── SOUL.md, AGENTS.md, IDENTITY.md, TOOLS.md, HEARTBEAT.md, MEMORY.md
-│   ├── cto/
+│   │   └── subagents/                     # Definitions for this chief's spawned workers
+│   │       ├── project-manager.md
+│   │       ├── process-automation.md
+│   │       └── ...
+│   ├── cto/                               # 7 subagents
 │   ├── cmo/
 │   ├── cfo/
 │   ├── cco/
@@ -88,10 +80,15 @@ oc_agents/
 │   ├── BOARD-MEETING-PROTOCOL.md
 │   └── EVOLUTION-FRAMEWORK.md
 │
-├── agents/                                # [LEGACY] Original agent definitions
-├── operations/                            # [LEGACY] Original operations docs
-└── infrastructure/                        # [LEGACY] Original infrastructure docs
+└── agents/                                # [LEGACY] Original long-form chief personas
+    ├── ceo/CEO.md
+    └── ...                                # Superseded by workspaces/<chief>/SOUL.md + AGENTS.md
 ```
+
+## Subagent Definitions
+
+Each chief's subagents are defined in `workspaces/<chief>/subagents/<id>.md`, where
+`<id>` matches the spawn ID listed in that chief's `AGENTS.md` Spawn Definitions block.
 
 ## OpenClaw Setup
 
@@ -117,7 +114,8 @@ openclaw gateway
 | Decision | Rationale |
 |---|---|
 | CEO on Opus, Chiefs on Sonnet | CEO needs highest reasoning for orchestration; Chiefs need fast execution |
-| CEO maxSpawnDepth=2, Chiefs=1 | CEO spawns SPECTRE (depth-1); Chiefs spawn subagents (depth-1). No depth-2 spawning needed. |
+| All agents maxSpawnDepth=1 | Chiefs spawn department subagents as depth-1 leaf workers; no depth-2 spawning needed |
 | Agent-to-agent enabled for 7 agents only | C-Suite chiefs can communicate for board meetings; subagents isolated |
 | SHARED zone for cross-dept data | Controlled data pipes instead of direct department access |
 | Skills for shared workflows | Board meeting, status reports, evolution proposals are consistent across all agents |
+| Subagent defs live in the chief's workspace | Keeps each department self-contained; spawn IDs map 1:1 to filenames |

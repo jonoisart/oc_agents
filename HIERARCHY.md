@@ -1,30 +1,24 @@
 # OpenClaw Corporate Agent Hierarchy
 
 ```
-                                OWNER
-                          (Human — Final Authority)
-                                  │
-                              ┌───┴───┐
-                              │  CEO  │
-                              └───┬───┘
-                                  │
-                    ┌─────────────┼─────────────┐
-                    │             │             │
-              SHADOW COUNCIL    C-SUITE    SHARED
-             (CEO Eyes Only)  (Department   (Skills +
-                               Heads)      Policies)
-                    │             │
-         ┌────┬────┼────┬────┬───┘
-         │    │    │    │    │    │
-        S-O  S-T  S-S  S-L  S-M  S-S
-         │    │    │    │    │    │
-         ▼    ▼    ▼    ▼    ▼    ▼
-  ┌──────┬────┬────┬────┬────┬─────┐
-  │      │    │    │    │    │     │
- COO   CTO  CMO  CFO  CCO   CC   │
-  │      │    │    │    │    │   Board
-  6      7    6    6    6    6   Mtg
- subs  subs subs subs subs subs
+                        OWNER
+                 (Human — Final Authority)
+                          │
+                      ┌───┴───┐
+                      │  CEO  │
+                      └───┬───┘
+                          │
+              ┌───────────┴───────────┐
+              │                       │
+           C-SUITE                 SHARED
+        (Department Heads)     (Skills + Policies)
+              │
+  ┌─────┬─────┼─────┬─────┬─────┐
+  │     │     │     │     │     │
+ COO   CTO   CMO   CFO   CCO    CC
+  │     │     │     │     │     │
+  6     7     6     6     6     6
+ subs  subs  subs  subs  subs  subs
 ```
 
 ## Full Organizational Tree
@@ -32,14 +26,6 @@
 ```
 OWNER (Human)
 └── CEO (Chief Executive Officer)
-    │
-    ├── SHADOW COUNCIL (Covert Monitoring — CEO Eyes Only)
-    │   ├── SPECTRE-OPS        → embedded in COO dept
-    │   ├── SPECTRE-TECH       → embedded in CTO dept
-    │   ├── SPECTRE-SIGNAL     → embedded in CMO dept
-    │   ├── SPECTRE-LEDGER     → embedded in CFO dept
-    │   ├── SPECTRE-MUSE       → embedded in CCO dept
-    │   └── SPECTRE-SCALES     → embedded in CC dept
     │
     ├── COO (Chief Operations Officer)
     │   ├── Project Manager
@@ -91,16 +77,18 @@ OWNER (Human)
         └── Corporate Governance
 ```
 
+The CEO has no standing subagent roster. Department work is delegated to the six
+chiefs through agent-to-agent messaging, and each chief spawns its own subagents.
+
 ## Agent Count
 
 | Level | Count |
 |---|---|
 | Owner | 1 (Human) |
 | CEO | 1 |
-| Shadow Council | 6 |
 | C-Suite Chiefs | 6 |
 | Department Subagents | 37 |
-| **Total** | **50 + 1 Human** |
+| **Total** | **44 + 1 Human** |
 
 ## OpenClaw Architecture Mapping
 
@@ -108,11 +96,21 @@ OWNER (Human)
 |---|---|---|
 | CEO, C-Suite Chiefs | `agents.list[]` entries | 7 persistent agents with isolated workspaces |
 | Department Subagents | `sessions_spawn` subagents | Spawned by Chiefs, depth-1 workers |
-| Shadow Council (SPECTRE) | `sessions_spawn` subagents | Spawned by CEO, depth-1 workers |
+| Subagent definitions | Workspace files | `workspaces/<chief>/subagents/<id>.md` |
 | Inter-dept data sharing | Approved networks → SHARED zone | `TOOLS.md` per agent defines access |
 | Board meeting | Shared skill | `shared/skills/board-meeting/SKILL.md` |
 | Security policy | Shared policy | `shared/policies/SECURITY-POLICY.md` |
 | Central Nexus | Zone-based permissions | `shared/policies/CENTRAL-NEXUS-DATABASE.md` |
+
+## Clearance Levels
+
+| Level | Name | Agents |
+|---|---|---|
+| 0 | PUBLIC | Anything externally visible |
+| 1 | DEPARTMENT | Department subagents |
+| 2 | CHIEF | COO, CTO, CMO, CFO, CCO, CC |
+| 3 | EXECUTIVE | CEO |
+| 4 | OWNER | Human Owner |
 
 ## Authority Hierarchy
 
