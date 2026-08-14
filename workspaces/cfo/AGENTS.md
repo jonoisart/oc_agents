@@ -26,6 +26,20 @@ Subagents are spawned via `sessions_spawn` with `mode: "run"`:
 
 ### Spawn Definitions
 
+**Mandatory before every spawn.** The one-line missions below are dispatch labels,
+not briefs. Before calling `sessions_spawn` for any subagent, read
+`subagents/<id>.md` from this workspace — where `<id>` is the spawn ID, matching the
+filename exactly — and include that file's full contents in the spawn prompt. Each
+file carries four sections, all of which the subagent needs: **Identity**,
+**Purpose**, **Capabilities**, and **Operating Rules**.
+
+Never spawn from the label alone. A subagent briefed only on its one-liner is
+under-specified, will not know its boundaries or reporting line, and its output will
+not meet department standards.
+
+If the file for a spawn ID is missing or unreadable, do not improvise a brief — stop
+and report the gap to the CEO.
+
 ```
 spawn accountant:         Record transactions, execute reconciliations, and manage monthly close
 spawn financial-analyst:  Build financial models, analyze variances, and project financial scenarios
